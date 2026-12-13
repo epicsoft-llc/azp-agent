@@ -16,6 +16,23 @@ and creates the GitHub release from the entry below. Each entry names the contai
 line tags are not listed here. The Azure Pipelines agent is not part of the image; it is downloaded when the container
 starts.
 
+## [1.0.2] - 2026-12-13
+
+### Contents
+
+- Ubuntu variant: Ubuntu `26.04.1`, Azure CLI `2.94.1` (Microsoft's apt package, with its own Python `3.14.10`)
+- Alpine variant: Alpine `3.25.0`, Python `3.14.11`, Azure CLI `2.94.1`
+
+### Changed
+
+- Azure CLI `2.94.1` (was `2.92.0`)
+- Alpine variant on Alpine `3.25`, the new stable line (was `3.24.3`)
+
+### Security
+
+- Ubuntu variant: the 46 package updates from `resolute-updates` and `resolute-security` since 1.0.1
+- Alpine variant: OpenSSL `3.5.10`, expat `2.11.0`, zlib `1.4`, Python `3.14.11` and BusyBox from Alpine `3.25.0`
+
 ## [1.0.1] - 2026-11-03
 
 ### Contents

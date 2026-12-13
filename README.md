@@ -24,8 +24,8 @@ runs on the same Azure CLI and the same system packages every time. The changelo
 
 | Tag | Content |
 |---|---|
-| `1.0.1`, `1.0.1-ubuntu26.04` | exactly this build on Ubuntu 26.04 - **pin this in pipelines you want to reproduce** |
-| `1.0.1-alpine` | exactly this build on Alpine |
+| `1.0.2`, `1.0.2-ubuntu26.04` | exactly this build on Ubuntu 26.04 - **pin this in pipelines you want to reproduce** |
+| `1.0.2-alpine` | exactly this build on Alpine |
 | `1.0`, `1`, `1.0-ubuntu26.04`, `1-ubuntu26.04` | newest release of that line on Ubuntu 26.04 |
 | `1.0-alpine`, `1-alpine` | newest release of that line on Alpine |
 | `latest`, `ubuntu26.04`, `ubuntu-latest` | the `main` branch on Ubuntu 26.04, rebuilt weekly, also moved by every release |
@@ -46,7 +46,7 @@ docker run -d --name azp-agent \
   -e AZP_TOKEN="<personal access token>" \
   -e AZP_POOL="<agent pool>" \
   -e AZP_AGENT_NAME="docker-agent-1" \
-  epicsoft/azp-agent:1.0.1
+  epicsoft/azp-agent:1.0.2
 ```
 
 The token can come from a file instead, which keeps it out of `docker inspect`:
@@ -57,14 +57,14 @@ docker run -d --name azp-agent \
   -e AZP_TOKEN_FILE=/run/secrets/azp_token \
   -v /srv/azp/token:/run/secrets/azp_token:ro \
   -e AZP_POOL="<agent pool>" \
-  epicsoft/azp-agent:1.0.1
+  epicsoft/azp-agent:1.0.2
 ```
 
 **One job per container:** arguments after the image name go to the agent's `run.sh`. With `--once` the agent takes a
 single job and exits - together with `--rm` and a restart policy of the orchestrator, every job gets a fresh container.
 
 ```bash
-docker run --rm -e AZP_URL=... -e AZP_TOKEN_FILE=... epicsoft/azp-agent:1.0.1 --once
+docker run --rm -e AZP_URL=... -e AZP_TOKEN_FILE=... epicsoft/azp-agent:1.0.2 --once
 ```
 
 ## Environment variables
