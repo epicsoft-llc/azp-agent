@@ -63,6 +63,9 @@ context - hence `docker context create dind`. `linux/arm64` needs QEMU (`binfmt_
 why the jobs carry the runner tag `imagex`. `github-release` waits for the tag on GitHub and creates the release from
 the changelog entry.
 
+On the default branch `DEP:image` and `SEC:image` then warn about updates and known vulnerabilities in the published images, see
+[image-check](https://gitlab.com/epicsoft-networks/ci/-/blob/main/image-check/README.md); justified exceptions go into `.image-check.json`.
+
 CI variables: `DOCKER_HUB_USER`, `DOCKER_HUB_TOKEN`, `GITHUB_TOKEN` (masked, protected). The tokens go in over stdin
 and through the environment, never onto a command line.
 
